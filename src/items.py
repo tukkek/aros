@@ -36,12 +36,16 @@ SHORTSWORD=0x510bf9#first acessible item from Corridor start, for testing
 DASH=0x520bbd#black panther, for testing
 EARLY=[0x510c11,SHORTSWORD,0x51cbf5]#couple rooms near the first Corridor safe, for testing
 GOLD=[1,10,50,100,500,1000,2000]#$100 to $2,000 have been confirmed
+PICKUP=4#entity type of item pickups. 0x515a09, 0x51d92d and 0x51f4a1 are candles with a fixed drop
 
 class Loot:#an item in a room
   def __init__(self,address):
     self.address=address
     self.category=address+1#2 bytes
     self.index=self.category+2+2#2 bytes
+    
+  def ispickup(self,vanilla):
+    return vanilla.readint(self.address,1)==PICKUP
     
   def replace(self,item,vanilla,generated):
     vanilla.copy(self.category,item.category,generated)
@@ -77,9 +81,11 @@ indexes={
   categories.WEAPON:list(weapons.values()),
 }
 
-def clear(generated):
+def clear(vanilla,generated):
   for l in loot:
     l=loot[l]
+    if not l.ispickup(vanilla):
+      continue
     generated.write(b'\x00\x00',l.index)
     generated.write(b'\x01\x00',l.category)
 
@@ -105,6 +111,8 @@ def populate(vanilla,generated):
   for l in loot:
     if args.debug or rpg.chancein(3):
       l=loot[l]
+      if not l.ispickup(vanilla):
+        continue
       i=vanilla.readint(l.index)
       category=vanilla.readint(l.category)
       if category in categories.CANDLE:#TODO
@@ -126,7 +134,7 @@ def generate(rewards,vanilla,generated):
       item=category[item]
       item.load(vanilla)
       items.append(item)
-  clear(generated)
+  clear(vanilla,generated)
   populate(vanilla,generated)
   for area in rewards:
     l=loot[LOOTBYNAME[rewards[area]]]
