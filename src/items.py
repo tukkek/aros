@@ -39,13 +39,11 @@ GOLD=[1,10,50,100,500,1000,2000]#$100 to $2,000 have been confirmed
 PICKUP=4#entity type of item pickups. 0x515a09, 0x51d92d and 0x51f4a1 are candles with a fixed drop
 
 class Loot:#an item in a room
-  def __init__(self,address):
+  def __init__(self,address,vanilla):
     self.address=address
     self.category=address+1#2 bytes
     self.index=self.category+2+2#2 bytes
-    
-  def ispickup(self,vanilla):
-    return vanilla.readint(self.address,1)==PICKUP
+    self.picked=vanilla.readint(address,1)==PICKUP
     
   def replace(self,item,vanilla,generated):
     vanilla.copy(self.category,item.category,generated)
@@ -68,23 +66,29 @@ class Item:
   def __repr__(self):
     return f'{self.index} ${self.price}'
   
-  
-loot={l:Loot(l) for l in LOOT}
-armor={a.address:a for a in [Item(categories.ARMOR,0x5063b0+i*(2+2+4+3+1+2+1+5)) for i in range(45)]}
-consumables={c.address:c for c in [Item(categories.CONSUMABLE,0x505b3c+i*(2+2+4+1+1+2+4)) for i in range(32)]}
-weapons={w.address:w for w in [Item(categories.WEAPON,0x505d3c+i*(2+2+4+2+1+3+1+13)) for i in range(59)]}
+loot={}
+armor={}
+consumables={}
+weapons={}
 items=[]
+indexes={}
 
-indexes={
-  categories.ARMOR:list(armor.values()),
-  categories.CONSUMABLE:list(consumables.values()),
-  categories.WEAPON:list(weapons.values()),
-}
+def ready(vanilla):
+  global loot,armor,consumables,weapons,indexes
+  loot={l:Loot(l,vanilla) for l in LOOT}
+  armor={a.address:a for a in [Item(categories.ARMOR,0x5063b0+i*(2+2+4+3+1+2+1+5)) for i in range(45)]}
+  consumables={c.address:c for c in [Item(categories.CONSUMABLE,0x505b3c+i*(2+2+4+1+1+2+4)) for i in range(32)]}
+  weapons={w.address:w for w in [Item(categories.WEAPON,0x505d3c+i*(2+2+4+2+1+3+1+13)) for i in range(59)]}
+  indexes={
+    categories.ARMOR:list(armor.values()),
+    categories.CONSUMABLE:list(consumables.values()),
+    categories.WEAPON:list(weapons.values()),
+  }
 
-def clear(vanilla,generated):
+def clear(generated):
   for l in loot:
     l=loot[l]
-    if not l.ispickup(vanilla):
+    if not l.picked:
       continue
     generated.write(b'\x00\x00',l.index)
     generated.write(b'\x01\x00',l.category)
@@ -111,7 +115,7 @@ def populate(vanilla,generated):
   for l in loot:
     if args.debug or rpg.chancein(3):
       l=loot[l]
-      if not l.ispickup(vanilla):
+      if not l.picked:
         continue
       i=vanilla.readint(l.index)
       category=vanilla.readint(l.category)
@@ -134,7 +138,7 @@ def generate(rewards,vanilla,generated):
       item=category[item]
       item.load(vanilla)
       items.append(item)
-  clear(vanilla,generated)
+  clear(generated)
   populate(vanilla,generated)
   for area in rewards:
     l=loot[LOOTBYNAME[rewards[area]]]

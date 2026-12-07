@@ -25,6 +25,7 @@ while s==None or not s.solve():
 with open(args.rom,'rb') as vanilla:
   with open(shutil.copy(args.rom,FILENAME+'.gba'),'r+b') as generated:
     vanilla=rom.Rom(vanilla)
+    items.ready(vanilla)
     generated=rom.Rom(generated)
     monsters.load(vanilla)
     items.generate(rewards,vanilla,generated)
