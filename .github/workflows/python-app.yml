@@ -3,11 +3,11 @@
 
 name: Python application
 
-on:
+on: 
   push:
-    branches: [ "main" ]
+    # all
   pull_request:
-    branches: [ "main" ]
+    # all
 
 permissions:
   contents: read
