@@ -14,7 +14,7 @@ the rules there.
 
 usage: python scripts/check_seeds.py [count] [first seed]
 """
-import os, random, sys
+import os, random, sys, pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src'))
 argv, sys.argv = sys.argv, sys.argv[:1]  # args.py parses sys.argv when imported
@@ -22,6 +22,7 @@ import progression, rpg, solver
 sys.argv = argv
 
 COUNT = 30
+ROM = 'rom.gba'
 AREAS = list(progression.areas)
 # same as REWARDS and FILLER in randomizer.py, which can't be imported without generating a ROM
 REWARDS = [progression.BACKDASH[0], progression.GLIDE[0], progression.JUMP[0], progression.SLIDE[0],
@@ -112,7 +113,7 @@ def check(entrance, rewards, warps=True):
         pending.append(s)
   return start in winning, len(winning) == len(reached_from)
 
-
+@pytest.mark.skipif(not os.path.exists(ROM),reason='No ROM.')
 def test_reach(testing=True):
   count = int(argv[1]) if len(argv) > 1 else COUNT
   first = int(argv[2]) if len(argv) > 2 else 1
