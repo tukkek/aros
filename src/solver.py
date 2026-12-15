@@ -1,4 +1,3 @@
-#!/usr/bin/python3
 import progression
 
 class Solver:

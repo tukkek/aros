@@ -1,5 +1,4 @@
 # A Rando of Sorrow
-
 AROS is an opinionated *Castlevania: Aria of Sorrow* randomizer: instead of allowing for several options like most randomizers, it tries to deliver high-quality on a vision for a roguelite metroidvania instead. Being open-source, modifications and suggestions are very welcome - there are also multiple other traditional randomizers for the game availabe for those who would enjoy a more flexible approach instead.
 
 **What does AROS do?**
@@ -21,8 +20,7 @@ AROS is an opinionated *Castlevania: Aria of Sorrow* randomizer: instead of allo
 # Community
 Join us at https://discord.gg/5sXXcwPCSP!
 
-# Setup
-
+# Installing
 1. Install [Python](https://www.python.org/downloads/windows/). Use the advanced installation mode to select a full install and also for Python to be added to your system's `PATH `.
 2. Produce a ROM of the US version of *Castlevania: Aria of Sorrow* (MD5: `e7470df4d241f73060d14437011b90ce`).
 3. Rename your ROM to `rom.gba` (or just `rom` if file-name extensions are hidden in your file browser).
@@ -34,7 +32,6 @@ Join us at https://discord.gg/5sXXcwPCSP!
 You can also run the script in step #4, via a termainl emulator, with the `--help` flag to see more options.
 
 # Cheats
-
 These are only meant to get you unstuck if a seed leaves you with no way forward. You don't need them otherwise.
 
 `cheats/aros.cheats` has CodeBreaker codes that grant a single soul (without touching your other souls) or unlock all warp rooms. To use them in mGBA:
@@ -47,13 +44,11 @@ These are only meant to get you unstuck if a seed leaves you with no way forward
 If you enable a code but don't save, resetting the game undoes it.
 
 # Development
-
-After cloning the repository, configure the versioning commit hook with:
-
-    git config core.hooksPath hooks/
+After cloning the repository:
+* Configure hooks with `git config core.hooksPath hooks/`
+* Create a virtual environment with `python -m venv .venv/`
 
 # Credits
-
 **ԠДD ЯԐSPԐҚ** for:
 
 * Abyssonym, creator of [the original Aria of Sorrow randomizer](https://github.com/abyssonym/aos_rando/)

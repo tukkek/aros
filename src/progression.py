@@ -1,4 +1,3 @@
-#!/usr/bin/python3
 #TODO a full in-game review or accesses and completions would be a long-term goal
 CORRIDOR='Castle corridor'
 CHAPEL='Chapel'
