@@ -1,4 +1,3 @@
-#!/usr/bin/python3
 # Strategy wiki https://strategywiki.org/wiki/Castlevania:_Aria_of_Sorrow
 #TODO with door-randomizer, make 2-way portals using teleporter rooms!
 #TODO ideally the entrance door randomizer would put the player in a save room?

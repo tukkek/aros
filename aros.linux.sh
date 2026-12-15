@@ -1,2 +1,2 @@
 #!/usr/bin/bash
-python3 src/randomizer.py $*
+.venv/bin/python3 src/randomizer.py $*
