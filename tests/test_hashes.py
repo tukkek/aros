@@ -10,11 +10,12 @@ If a ROM is not present then the test is skipped.
 import os,pytest,hashlib
 
 ROM='rom.gba'
-HASHES='tests/hashes.txt'
+HASHES=os.path.join('tests','hashes.txt')
 COUNT=30
 
 def hash(number):
-  os.system(f'python src/randomizer.py --seed {number}')
+  script=os.path.join('src','randomizer.py')
+  os.system(f'python {script} --seed {number}')
   extensions=['gba','txt']
   files=[f'aros.{number}.{e}' for e in extensions]
   md5=''
