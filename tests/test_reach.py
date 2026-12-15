@@ -1,4 +1,3 @@
-#!/usr/bin/python3
 """Checks whether AROS seeds can actually be finished. Doesn't need a ROM.
 
 solver.py assumes that any area you have visited stays reachable. This tracks
@@ -22,12 +21,12 @@ argv, sys.argv = sys.argv, sys.argv[:1]  # args.py parses sys.argv when imported
 import progression, rpg, solver
 sys.argv = argv
 
+COUNT = 30
 AREAS = list(progression.areas)
 # same as REWARDS and FILLER in randomizer.py, which can't be imported without generating a ROM
 REWARDS = [progression.BACKDASH[0], progression.GLIDE[0], progression.JUMP[0], progression.SLIDE[0],
      progression.WATERWALK[0], progression.SINK[0], progression.FLIGHT[0]]
 FILLER = [progression.GLIDE[0], progression.WATERWALK[0], progression.SINK[0], progression.FLIGHT[0]]
-
 
 def generate(seed):
   """Same steps as randomizer.py: returns the starting area and each area's reward."""
@@ -114,8 +113,8 @@ def check(entrance, rewards, warps=True):
   return start in winning, len(winning) == len(reached_from)
 
 
-if __name__ == '__main__':
-  count = int(argv[1]) if len(argv) > 1 else 2000
+def test_reach(testing=True):
+  count = int(argv[1]) if len(argv) > 1 else COUNT
   first = int(argv[2]) if len(argv) > 2 else 1
   seeds = [generate(seed) for seed in range(first, first + count)]
   for warps in (True, False):
@@ -125,3 +124,8 @@ if __name__ == '__main__':
     print(f"{'Real warp rooms' if warps else 'Warps as in progression.py'}: "
        f'{impossible}/{count} impossible ({impossible / count:.0%}), '
        f'{prone}/{count} impossible or softlock-prone ({prone / count:.0%})')
+    if testing:
+      assert impossible==0
+
+if __name__=='__main__':
+  test_reach(False)
