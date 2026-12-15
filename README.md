@@ -48,6 +48,8 @@ After cloning the repository:
 * Configure hooks with `git config core.hooksPath hooks/`
 * Create a virtual environment with `python -m venv .venv/`
 
+Test via `pytest` or helpers like `test.linux.sh`.
+
 # Credits
 **ԠДD ЯԐSPԐҚ** for:
 
